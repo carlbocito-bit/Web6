@@ -1,0 +1,3402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Champions: Unbound Companion App</title>
+  <link rel="stylesheet" href="style.css?v=locked-ui-20260620-2" />
+  <meta name="theme-color" content="#090612" />
+  <meta name="msapplication-navbutton-color" content="#090612" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Champions" />
+  <link rel="manifest" href="manifest.json?v=locked-ui-20260620-2" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- INLINE-LOCKED-TRACKER-CSS-START -->
+  <style>
+  /* Full inline fallback so GitHub Pages / iOS PWA cannot load unstyled HTML */
+  :root {
+  --purple: #8b5cf6;
+  --gold: #f7c948;
+  --text: #fbf8ff;
+  --muted: #b8accd;
+  --pink: #ff4f7d;
+  --blue: #5578ff;
+  --green: #78e078;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(96, 42, 150, .75), transparent 38%),
+    radial-gradient(circle at 15% 25%, rgba(125, 64, 200, .22), transparent 26%),
+    linear-gradient(180deg, #0a0615 0%, #12091f 42%, #090612 100%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.menu-wrapper {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+}
+
+.menu-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(247,201,72,.35);
+  background: rgba(45,34,73,.95);
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.menu-dropdown {
+  display: none;
+  margin-top: 8px;
+  background: rgba(18,13,34,.98);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.menu-dropdown button {
+  display: block;
+  width: 120px;
+  margin: 5px;
+  padding: 10px;
+  background: linear-gradient(135deg,#6d28d9,#9b5cff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+.hero {
+  text-align: center;
+  padding: 20px 16px 16px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(74, 38, 122, .78), rgba(18, 13, 34, .96));
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .32), inset 0 0 32px rgba(139, 92, 246, .12);
+}
+
+.star-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--gold);
+  font-size: 28px;
+}
+
+.star-line span {
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(31px, 8vw, 40px);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.hero h2 {
+  margin: 0;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  font-size: 12px;
+}
+
+.turn-card {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(14, 11, 27, .85);
+  border: 1px solid rgba(255,255,255,.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.top-btn {
+  border: 1px solid rgba(255,255,255,.08);
+  color: white;
+  background: rgba(45, 34, 73, .95);
+  border-radius: 14px;
+  padding: 12px 8px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.top-btn.active {
+  background: linear-gradient(135deg, #6d28d9, #9b5cff);
+  box-shadow: 0 0 18px rgba(139, 92, 246, .28);
+}
+
+.turn-pill {
+  grid-column: 1 / -1;
+  color: var(--gold);
+  border: 1px solid rgba(247, 201, 72, .75);
+  border-radius: 999px;
+  padding: 9px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.tracker-card {
+  margin-top: 10px;
+  padding: 12px 10px;
+  border-radius: 22px;
+  background: rgba(12, 9, 24, .92);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,.28);
+}
+
+.champion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px 8px;
+}
+
+.champion-header label {
+  display: block;
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.champion-header select {
+  width: 210px;
+  max-width: 72vw;
+  min-height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 201, 72, .35);
+  background: rgba(45, 34, 73, .95);
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 14px;
+  padding: 0 10px;
+}
+
+.profile-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(59, 37, 88, .8);
+  color: #ddd3ff;
+  font-size: 22px;
+}
+
+.champion-info,
+.signature-card,
+.roll-card,
+.attributes-card,
+.history-card,
+.reset-panel,
+.stat-box {
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(139, 92, 246, .16), transparent 42%),
+    rgba(27, 20, 49, .95);
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: inset 0 0 24px rgba(255,255,255,.03);
+}
+
+.champion-info {
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.champion-info strong {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.champion-info p {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.champion-info small {
+  color: white;
+  font-weight: 800;
+}
+
+.stats-grid.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-box {
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.stat-box h3 {
+  margin: 0 0 8px;
+  color: #cbbde4;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 10px;
+  min-height: 22px;
+}
+
+.stat-control.small {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-control strong {
+  font-size: 35px;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(255,255,255,.16);
+}
+
+button {
+  cursor: pointer;
+}
+
+.stat-control button,
+.attribute-row button,
+.signature-card button {
+  border: 1px solid rgba(255,255,255,.09);
+  color: white;
+  background: linear-gradient(145deg, #2e2050, #542c8d);
+  border-radius: 11px;
+  font-size: 22px;
+  font-weight: 800;
+  min-height: 38px;
+}
+
+.quick-controls {
+  display: grid;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.quick-controls.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.quick-controls button {
+  border-radius: 9px;
+  padding: 7px 2px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(22, 17, 39, .8);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.quick-controls button:first-child {
+  color: #ff5b8f;
+}
+
+.signature-card {
+  margin-top: 10px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr 82px;
+  align-items: center;
+  gap: 8px;
+}
+
+.signature-card strong {
+  color: var(--gold);
+  display: block;
+}
+
+.signature-card small {
+  color: var(--muted);
+}
+
+.signature-card button {
+  min-height: 42px;
+  font-size: 16px;
+  background: linear-gradient(135deg, #6d28d9, #9b5cff);
+}
+
+.roll-card {
+  margin-top: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.roll-card div {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.roll-card small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.nat20 {
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(247, 201, 72, .45);
+}
+
+.nat1 {
+  color: var(--pink);
+  text-shadow: 0 0 18px rgba(255, 79, 125, .35);
+}
+
+.success {
+  color: var(--green);
+}
+
+.fail {
+  color: var(--pink);
+}
+
+.attributes-card {
+  margin-top: 10px;
+  padding: 10px 8px;
+}
+
+.attributes-title {
+  margin: 0 0 8px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: #cbbde4;
+  font-size: 13px;
+}
+
+.attribute-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 32px 104px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 8px;
+  margin: 6px 0;
+  border-radius: 14px;
+  background: rgba(23, 17, 42, .8);
+  border: 1px solid rgba(255,255,255,.06);
+  cursor: pointer;
+}
+
+.attribute-row:active {
+  transform: scale(.99);
+  border-color: rgba(247, 201, 72, .55);
+}
+
+.attr-icon {
+  width: 30px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.attr-icon.might { color: #ff5879; }
+.attr-icon.speed { color: #f7c948; }
+.attr-icon.resolve { color: #72e37b; }
+.attr-icon.focus { color: #5d7cff; }
+.attr-icon.influence { color: #8b5cf6; }
+
+.attribute-row strong {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 14px;
+}
+
+.attribute-row b {
+  text-align: center;
+  font-size: 25px;
+}
+
+.attribute-row div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.attribute-row button {
+  min-height: 36px;
+  font-size: 22px;
+  border-radius: 10px;
+}
+
+.history-card {
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.history-card strong {
+  color: var(--gold);
+}
+
+#rollHistory {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.reset-panel {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  color: #ff5b8f;
+  text-align: center;
+  font-weight: 900;
+}
+
+.rules-page {
+  display: none;
+  margin-top: 70px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(27,20,49,.95);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.rules-page h2 {
+  color: var(--gold);
+}
+
+.rules-page p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 390px) {
+  .app { padding: 8px; }
+  .hero { padding: 14px 10px; }
+  .hero h1 { font-size: 29px; }
+  .turn-card { padding: 8px; }
+  .champion-info p { display: none; }
+  .stat-control.small { grid-template-columns: 28px 1fr 28px; }
+  .stat-control strong { font-size: 30px; }
+  .stat-control button { min-height: 34px; font-size: 19px; }
+  .quick-controls button { font-size: 11px; }
+  .attribute-row { grid-template-columns: 27px 1fr 28px 94px; padding: 6px; }
+  .attribute-row strong { font-size: 12px; }
+  .attribute-row b { font-size: 22px; }
+}
+
+
+/* Landscape / sideways phone support */
+@media (orientation: landscape) and (max-height: 520px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    width: 100%;
+    max-width: none;
+    padding: 8px;
+  }
+
+  .hero {
+    padding: 8px 12px;
+  }
+
+  .star-line {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    margin: 0;
+  }
+
+  .hero h2 {
+    font-size: 10px;
+  }
+
+  .turn-card {
+    grid-template-columns: 120px 120px 1fr;
+    align-items: center;
+    padding: 8px;
+  }
+
+  .turn-pill {
+    grid-column: auto;
+    padding: 9px;
+  }
+
+  .tracker-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.25fr 0.95fr;
+    gap: 8px;
+    align-items: start;
+  }
+
+  .champion-header,
+  .champion-info,
+  .stats-grid.three {
+    grid-column: 1;
+  }
+
+  .signature-card,
+  .roll-card,
+  .history-card,
+  .reset-panel {
+    grid-column: 3;
+  }
+
+  .attributes-card {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin-top: 0;
+  }
+
+  .champion-header {
+    padding: 0;
+  }
+
+  .champion-header label {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .champion-header select {
+    width: 100%;
+    min-height: 32px;
+    font-size: 12px;
+  }
+
+  .profile-icon {
+    display: none;
+  }
+
+  .champion-info {
+    margin-bottom: 0;
+  }
+
+  .champion-info p {
+    display: none;
+  }
+
+  .stats-grid.three {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .stat-box {
+    padding: 7px;
+  }
+
+  .stat-box h3 {
+    min-height: auto;
+    margin-bottom: 5px;
+  }
+
+  .stat-control.small {
+    grid-template-columns: 30px 1fr 30px;
+  }
+
+  .stat-control strong {
+    font-size: 28px;
+  }
+
+  .stat-control button {
+    min-height: 30px;
+    font-size: 18px;
+    border-radius: 8px;
+  }
+
+  .quick-controls {
+    margin-top: 5px;
+  }
+
+  .quick-controls button {
+    padding: 5px 2px;
+    font-size: 11px;
+  }
+
+  .attributes-card {
+    padding: 8px;
+  }
+
+  .attributes-title {
+    margin-bottom: 6px;
+  }
+
+  .attribute-row {
+    grid-template-columns: 26px 1fr 30px 90px;
+    padding: 6px;
+    margin: 5px 0;
+  }
+
+  .attribute-row strong {
+    font-size: 12px;
+  }
+
+  .attribute-row b {
+    font-size: 20px;
+  }
+
+  .attribute-row button {
+    min-height: 30px;
+    font-size: 18px;
+  }
+
+  .signature-card,
+  .roll-card,
+  .history-card,
+  .reset-panel {
+    margin-top: 0;
+  }
+
+  .signature-card {
+    grid-template-columns: 1fr 70px;
+    padding: 8px;
+  }
+
+  .signature-card button {
+    min-height: 34px;
+  }
+
+  .roll-card {
+    padding: 8px;
+  }
+
+  .roll-card div {
+    font-size: 15px;
+  }
+
+  .history-card {
+    padding: 8px;
+  }
+
+  .reset-panel {
+    padding: 10px;
+  }
+
+  .menu-wrapper {
+    top: 8px;
+    left: 8px;
+  }
+
+  .menu-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
+  }
+}
+
+
+/* Smaller App Title */
+.hero {
+  padding: 12px 14px !important;
+}
+
+.hero h1 {
+  font-size: 26px !important;
+  margin: 4px 0 !important;
+}
+
+.hero h2 {
+  font-size: 10px !important;
+  letter-spacing: .22em !important;
+}
+
+.star-line {
+  font-size: 20px !important;
+}
+
+.star-line span {
+  width: 45px !important;
+}
+
+/* Static Menu Bar */
+.menu-wrapper {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  background: rgba(9,7,20,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  z-index: 100;
+}
+
+.menu-btn {
+  position: relative;
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: 48px;
+  left: 8px;
+}
+
+/* Give content space after static menu */
+.app {
+  padding-top: 0 !important;
+}
+
+@media (orientation: landscape) {
+  .hero h1 {
+    font-size: 22px !important;
+  }
+
+  .hero {
+    padding: 8px !important;
+  }
+
+  .menu-wrapper {
+    position: sticky !important;
+    top: 0 !important;
+  }
+}
+
+
+/* Enhanced Rule Book */
+.rules-page {
+  padding: 16px !important;
+}
+
+.rules-page h2 {
+  text-align: center;
+  color: var(--gold);
+}
+
+.rule-section {
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(139,92,246,.18), transparent 45%),
+    rgba(27,20,49,.95);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.rule-section h3 {
+  margin: 0 0 8px;
+  color: var(--gold);
+}
+
+.rule-section p {
+  margin: 5px 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+@media (orientation: landscape) {
+  .rules-page {
+    display: none;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+  }
+}
+
+
+/* =========================================================
+   PORTRAIT / LANDSCAPE AUTO-POLISH
+   Portrait = stacked mobile tracker
+   Landscape = true dashboard layout
+   ========================================================= */
+
+/* Shared polish */
+html {
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#trackerPage,
+#rulesPage {
+  transition: opacity .15s ease;
+}
+
+/* ---------- PORTRAIT MODE ---------- */
+@media (orientation: portrait) {
+  body {
+    overflow-y: auto;
+  }
+
+  .app {
+    width: min(100%, 440px);
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 0 10px 12px;
+  }
+
+  .menu-wrapper {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: calc(100% + 20px);
+    margin-left: -10px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .hero {
+    margin-top: 8px;
+  }
+
+  .tracker-card {
+    display: block;
+  }
+
+  .stats-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .champion-info {
+    display: block;
+  }
+
+  .signature-card {
+    grid-template-columns: 1fr 82px;
+  }
+
+  .rules-page {
+    max-width: 440px;
+    margin: 12px auto;
+  }
+}
+
+/* ---------- LANDSCAPE MODE ---------- */
+@media (orientation: landscape) {
+  body {
+    overflow-y: auto;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 1180px;
+    min-height: 100dvh;
+    padding: 0 10px 10px !important;
+  }
+
+  .menu-wrapper {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: calc(100% + 20px);
+    margin-left: -10px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .hero {
+    margin-top: 8px;
+    padding: 8px 12px !important;
+  }
+
+  .star-line {
+    display: none !important;
+  }
+
+  .hero h1 {
+    font-size: 22px !important;
+    margin: 0 !important;
+  }
+
+  .hero h2 {
+    font-size: 9px !important;
+  }
+
+  .turn-card {
+    grid-template-columns: 130px 130px 1fr;
+    align-items: center;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .turn-pill {
+    grid-column: auto;
+    padding: 9px;
+  }
+
+  .tracker-card {
+    display: grid;
+    grid-template-columns: 280px minmax(330px, 1fr) 280px;
+    grid-template-areas:
+      "champ attrs action"
+      "info  attrs roll"
+      "stats attrs history"
+      "stats attrs reset";
+    gap: 10px;
+    align-items: start;
+    padding: 10px;
+  }
+
+  .champion-header {
+    grid-area: champ;
+    padding: 0;
+  }
+
+  .champion-info {
+    grid-area: info;
+    margin: 0;
+  }
+
+  .stats-grid.three {
+    grid-area: stats;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .attributes-card {
+    grid-area: attrs;
+    margin-top: 0;
+    height: 100%;
+    display: grid;
+    align-content: start;
+  }
+
+  .signature-card {
+    grid-area: action;
+    margin-top: 0;
+  }
+
+  .roll-card {
+    grid-area: roll;
+    margin-top: 0;
+  }
+
+  .history-card {
+    grid-area: history;
+    margin-top: 0;
+  }
+
+  .reset-panel {
+    grid-area: reset;
+    margin-top: 0;
+  }
+
+  .profile-icon {
+    display: grid;
+  }
+
+  .champion-header label {
+    font-size: 18px;
+  }
+
+  .champion-header select {
+    width: 220px;
+  }
+
+  .champion-info p {
+    display: block;
+    font-size: 11px;
+  }
+
+  .stat-box {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 4px 8px;
+    text-align: left;
+  }
+
+  .stat-box h3 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+    min-height: auto;
+    font-size: 10px;
+  }
+
+  .stat-control.small {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: 30px 1fr 30px;
+  }
+
+  .quick-controls.two {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .stat-control strong {
+    font-size: 29px;
+    text-align: center;
+  }
+
+  .stat-control button {
+    min-height: 30px;
+    font-size: 18px;
+  }
+
+  .quick-controls button {
+    padding: 5px 2px;
+    font-size: 11px;
+  }
+
+  .attribute-row {
+    grid-template-columns: 28px 1fr 32px 96px;
+    margin: 6px 0;
+    padding: 7px;
+  }
+
+  .attribute-row strong {
+    font-size: 13px;
+  }
+
+  .attribute-row b {
+    font-size: 22px;
+  }
+
+  .attribute-row button {
+    min-height: 32px;
+    font-size: 19px;
+  }
+
+  .signature-card {
+    grid-template-columns: 1fr 72px;
+  }
+
+  .signature-card button {
+    min-height: 36px;
+    font-size: 14px;
+  }
+
+  .roll-card div {
+    font-size: 16px;
+  }
+
+  .history-card {
+    min-height: 86px;
+  }
+
+  .rules-page {
+    max-width: 1180px;
+    margin: 12px auto;
+  }
+
+  #rulesPage.rules-page {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+
+  #rulesPage.rules-page h2 {
+    grid-column: 1 / -1;
+  }
+
+  .rule-section {
+    margin: 0;
+    height: 100%;
+  }
+}
+
+/* Small landscape phones */
+@media (orientation: landscape) and (max-height: 430px) {
+  .hero {
+    display: none;
+  }
+
+  .turn-card {
+    margin-top: 8px;
+  }
+
+  .tracker-card {
+    grid-template-columns: 250px minmax(300px, 1fr) 250px;
+    gap: 8px;
+  }
+
+  .champion-info p {
+    display: none;
+  }
+
+  .champion-info {
+    padding: 8px;
+  }
+
+  .attribute-row {
+    margin: 4px 0;
+    padding: 5px 7px;
+  }
+
+  .attributes-title {
+    margin-bottom: 4px;
+  }
+
+  .history-card {
+    display: none;
+  }
+
+  .reset-panel {
+    min-height: 38px;
+    padding: 9px;
+  }
+}
+
+/* Very narrow portrait phones */
+@media (orientation: portrait) and (max-width: 370px) {
+  .stats-grid.three {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-box {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+  }
+
+  .stat-box h3 {
+    margin: 0;
+    min-height: auto;
+  }
+
+  .stat-control.small {
+    grid-template-columns: 32px 1fr 32px;
+  }
+
+  .quick-controls.two {
+    margin-top: 0;
+  }
+}
+
+
+/* Removed turn tracker - menu handles New Game */
+.turn-card,
+.turn-pill {
+  display: none !important;
+}
+
+/* Make menu options uniform */
+.menu-dropdown button {
+  text-align: center;
+}
+
+/* Reclaim removed turn space */
+.tracker-card {
+  margin-top: 10px;
+}
+
+
+
+/* Campaign Mode */
+.campaign-page {
+  display: none;
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(27,20,49,.95);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,.28);
+}
+
+.campaign-page h2 {
+  margin: 0 0 6px;
+  text-align: center;
+  color: var(--gold);
+}
+
+.campaign-subtitle {
+  margin: 0 0 12px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.35;
+}
+
+.campaign-panel,
+.campaign-enemy-card,
+.campaign-stat {
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(139,92,246,.16), transparent 42%),
+    rgba(18,13,34,.96);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 12px;
+}
+
+.campaign-setup {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 10px;
+  align-items: end;
+}
+
+.campaign-setup label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.campaign-setup select {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(247,201,72,.28);
+  background: rgba(18,13,34,.98);
+  color: var(--text);
+  padding: 0 10px;
+  font-weight: 800;
+}
+
+.campaign-setup button,
+.campaign-actions button {
+  min-height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#6d28d9,#9b5cff);
+  color: white;
+  font-weight: 900;
+}
+
+.campaign-status-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.campaign-stat {
+  text-align: center;
+}
+
+.campaign-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.campaign-stat strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.campaign-enemy-card {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.campaign-enemy-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: radial-gradient(circle at top, rgba(247,201,72,.22), rgba(59,37,88,.8));
+  border: 1px solid rgba(247,201,72,.25);
+  font-size: 34px;
+}
+
+.campaign-enemy-card h3 {
+  margin: 0 0 5px;
+  color: var(--gold);
+}
+
+.campaign-enemy-card p,
+.campaign-enemy-card small {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.campaign-actions {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+#campaignLog {
+  margin-top: 8px;
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  max-height: 260px;
+  overflow: auto;
+}
+
+#campaignLog div {
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(23,17,42,.8);
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+@media (orientation: portrait), (max-width: 760px) {
+  .campaign-setup,
+  .campaign-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .campaign-status-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================================
+   LOCKED TRACKER STANDARD — Screenshot Match UI
+   Mobile-first tracker design, scale, spacing, and format
+   ========================================================= */
+:root {
+  --cu-bg0: #07040f;
+  --cu-bg1: #100720;
+  --cu-panel: rgba(18, 12, 34, .96);
+  --cu-panel-2: rgba(34, 22, 62, .96);
+  --cu-panel-3: rgba(54, 31, 92, .94);
+  --cu-border: rgba(126, 77, 170, .35);
+  --cu-gold-border: rgba(206, 162, 71, .52);
+}
+
+html, body {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(75, 34, 124, .65), transparent 34%),
+    radial-gradient(circle at 0% 35%, rgba(83, 28, 135, .45), transparent 34%),
+    linear-gradient(180deg, #07040f 0%, #0a0615 46%, #05040b 100%) !important;
+  color: #fff !important;
+}
+
+.app {
+  width: min(100%, 430px) !important;
+  max-width: 430px !important;
+  margin: 0 auto !important;
+  padding: 0 10px 16px !important;
+}
+
+.menu-wrapper {
+  position: sticky !important;
+  top: 0 !important;
+  left: auto !important;
+  width: calc(100% + 20px) !important;
+  height: 82px !important;
+  margin-left: -10px !important;
+  padding: 10px 10px 10px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  background: linear-gradient(180deg, rgba(7, 4, 16, .98), rgba(7, 4, 16, .94)) !important;
+  border-bottom: 1px solid rgba(102, 52, 152, .55) !important;
+  border-radius: 0 0 18px 18px !important;
+  backdrop-filter: blur(14px);
+  z-index: 100 !important;
+}
+
+.menu-btn {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--cu-gold-border) !important;
+  background: linear-gradient(145deg, rgba(43, 26, 72, .98), rgba(31, 20, 54, .98)) !important;
+  color: var(--gold) !important;
+  font-size: 26px !important;
+  line-height: 1 !important;
+  box-shadow: 0 0 0 1px rgba(99, 52, 156, .25), 0 10px 24px rgba(0,0,0,.32) !important;
+}
+
+.menu-dropdown {
+  position: absolute !important;
+  top: 58px !important;
+  left: 10px !important;
+  width: 178px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(247,201,72,.25) !important;
+  background: rgba(14, 9, 28, .98) !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.5) !important;
+}
+
+.menu-dropdown button {
+  width: calc(100% - 10px) !important;
+  margin: 5px !important;
+  border-radius: 12px !important;
+}
+
+#trackerPage {
+  margin-top: 8px !important;
+}
+
+#trackerPage .hero {
+  display: none !important;
+}
+
+.tracker-card {
+  margin-top: 0 !important;
+  padding: 12px 10px 10px !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 82% 10%, rgba(57, 31, 94, .28), transparent 32%),
+    linear-gradient(180deg, rgba(8, 5, 17, .98), rgba(10, 7, 22, .98)) !important;
+  border: 1px solid rgba(119, 63, 171, .36) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.03), 0 22px 56px rgba(0,0,0,.36) !important;
+}
+
+.champion-header {
+  padding: 0 6px 12px !important;
+  display: grid !important;
+  grid-template-columns: 1fr 48px !important;
+  gap: 12px !important;
+  align-items: end !important;
+}
+
+.champion-header label {
+  font-size: 29px !important;
+  line-height: 1.02 !important;
+  font-weight: 900 !important;
+  letter-spacing: -.03em !important;
+  color: #fff !important;
+  margin: 0 0 9px !important;
+}
+
+.champion-header select {
+  width: min(100%, 205px) !important;
+  height: 31px !important;
+  min-height: 31px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #332348, #2a1d40) !important;
+  border: 1px solid rgba(205, 151, 88, .65) !important;
+  color: var(--gold) !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  padding: 0 14px !important;
+}
+
+.profile-icon {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #4b2474, #2d1b54) !important;
+  color: #e7d8ff !important;
+  font-size: 23px !important;
+  justify-self: end !important;
+  margin-bottom: 3px !important;
+}
+
+.champion-info,
+.signature-card,
+.attributes-card,
+.stat-box {
+  border-radius: 16px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(95, 47, 155, .36), transparent 45%),
+    linear-gradient(145deg, rgba(37, 26, 68, .98), rgba(22, 15, 43, .98)) !important;
+  border: 1px solid rgba(109, 72, 166, .38) !important;
+  box-shadow: inset 0 0 22px rgba(255,255,255,.025), 0 12px 24px rgba(0,0,0,.18) !important;
+}
+
+.champion-info {
+  padding: 12px 12px 11px !important;
+  margin: 0 0 9px !important;
+}
+
+.champion-info strong,
+.signature-label {
+  color: var(--gold) !important;
+  font-size: 18px !important;
+  line-height: 1.1 !important;
+  font-weight: 900 !important;
+  margin: 0 0 6px !important;
+  display: block !important;
+}
+
+.champion-info p {
+  display: block !important;
+  margin: 0 0 7px !important;
+  color: #c9bfd9 !important;
+  font-size: 12px !important;
+  line-height: 1.28 !important;
+}
+
+.champion-info small {
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+}
+
+.stats-grid.three {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin: 0 0 9px !important;
+}
+
+.stat-box {
+  min-height: 138px !important;
+  padding: 10px 6px !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+.stat-box h3 {
+  min-height: auto !important;
+  margin: 0 0 7px !important;
+  color: #d8cdec !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  letter-spacing: .15em !important;
+  font-weight: 900 !important;
+}
+
+.stat-control.small {
+  display: grid !important;
+  grid-template-columns: 32px 1fr 32px !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+.stat-control strong {
+  font-size: 31px !important;
+  line-height: 1 !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  text-align: center !important;
+}
+
+.stat-control button,
+.attribute-row button {
+  min-height: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #6430a0, #432075) !important;
+  border: 1px solid rgba(146, 93, 209, .55) !important;
+  color: #fff !important;
+  font-size: 27px !important;
+  line-height: .85 !important;
+  font-weight: 900 !important;
+  box-shadow: inset 0 0 12px rgba(255,255,255,.08) !important;
+}
+
+.quick-controls.two {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+  margin-top: 8px !important;
+}
+
+.quick-controls button {
+  min-height: 32px !important;
+  border-radius: 9px !important;
+  background: rgba(13, 10, 25, .75) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+}
+
+.refresh-ap-btn {
+  width: 100% !important;
+  min-height: 32px !important;
+  margin-top: 7px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(247,201,72,.5) !important;
+  background: rgba(15, 11, 27, .85) !important;
+  color: var(--gold) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .12em !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+.signature-card {
+  min-height: 76px !important;
+  margin: 0 0 9px !important;
+  padding: 12px !important;
+  display: block !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+.signature-card:active,
+.attribute-row:active {
+  transform: scale(.992) !important;
+  border-color: rgba(247,201,72,.65) !important;
+}
+
+.signature-card strong {
+  display: block !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  margin: 0 0 8px !important;
+}
+
+.signature-card small {
+  display: block !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+}
+
+.tracker-hidden-roll,
+.roll-card,
+.history-card {
+  display: none !important;
+}
+
+.attributes-card {
+  margin: 0 !important;
+  padding: 12px 8px !important;
+  border-radius: 16px !important;
+}
+
+.attributes-title {
+  margin: 0 0 10px !important;
+  text-align: center !important;
+  color: #d8cdec !important;
+  font-size: 14px !important;
+  letter-spacing: .26em !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+}
+
+.attribute-row {
+  display: grid !important;
+  grid-template-columns: 38px 1fr 38px 88px !important;
+  gap: 8px !important;
+  align-items: center !important;
+  min-height: 50px !important;
+  padding: 7px 8px !important;
+  margin: 6px 0 !important;
+  border-radius: 14px !important;
+  background: rgba(15, 11, 31, .72) !important;
+  border: 1px solid rgba(255,255,255,.06) !important;
+  box-shadow: inset 0 0 12px rgba(255,255,255,.02) !important;
+}
+
+.attr-icon {
+  width: 34px !important;
+  font-size: 24px !important;
+  text-align: center !important;
+}
+
+.attribute-row strong {
+  font-size: 15px !important;
+  color: #fff !important;
+  letter-spacing: .09em !important;
+  font-weight: 900 !important;
+}
+
+.attribute-row b {
+  font-size: 28px !important;
+  line-height: 1 !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  text-align: center !important;
+}
+
+.attribute-row div {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 7px !important;
+}
+
+.attribute-row button {
+  width: 40px !important;
+}
+
+.attr-icon.might { color: #ffb12f !important; }
+.attr-icon.speed { color: #f7c948 !important; }
+.attr-icon.resolve { color: #6bea78 !important; }
+.attr-icon.focus { color: #5d7cff !important; }
+.attr-icon.influence { color: #9b5cff !important; }
+
+.result-popup {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  background: rgba(0, 0, 0, .62) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.result-popup.open {
+  display: flex !important;
+}
+
+.result-popup-card {
+  width: min(100%, 360px) !important;
+  border-radius: 22px !important;
+  padding: 18px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(111, 56, 174, .35), transparent 45%),
+    linear-gradient(145deg, rgba(24, 15, 44, .98), rgba(8, 5, 17, .98)) !important;
+  border: 1px solid rgba(247,201,72,.32) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.6) !important;
+  position: relative !important;
+}
+
+.popup-close {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.08) !important;
+  color: #fff !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+}
+
+.result-popup-card h3 {
+  margin: 0 38px 12px 0 !important;
+  color: var(--gold) !important;
+  font-size: 22px !important;
+  line-height: 1.1 !important;
+}
+
+#popupBody p {
+  margin: 6px 0 !important;
+  color: #e7dff4 !important;
+  font-size: 14px !important;
+}
+
+#popupBody .bonus-line {
+  padding-left: 12px !important;
+  color: #d8cdec !important;
+}
+
+.popup-total {
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(255,255,255,.1) !important;
+  font-size: 16px !important;
+}
+
+.popup-result h4 {
+  margin: 12px 0 0 !important;
+  color: var(--gold) !important;
+  font-size: 26px !important;
+  line-height: 1 !important;
+}
+
+.popup-result.success h4 { color: var(--green) !important; }
+.popup-result.failed h4,
+.popup-result.nat-1 h4 { color: var(--pink) !important; }
+.popup-result.nat-20 h4 { color: var(--gold) !important; }
+
+.effect-block {
+  margin-top: 12px !important;
+  padding: 12px !important;
+  border-radius: 14px !important;
+  background: rgba(247,201,72,.08) !important;
+  border: 1px solid rgba(247,201,72,.18) !important;
+}
+
+.effect-block b {
+  color: var(--gold) !important;
+}
+
+.effect-block p {
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 380px) {
+  .app { width: 100% !important; padding: 0 8px 14px !important; }
+  .menu-wrapper { width: calc(100% + 16px) !important; margin-left: -8px !important; }
+  .champion-header label { font-size: 26px !important; }
+  .stats-grid.three { gap: 5px !important; }
+  .stat-box { min-height: 132px !important; padding: 9px 5px !important; }
+  .stat-control.small { grid-template-columns: 30px 1fr 30px !important; gap: 5px !important; }
+  .stat-control strong { font-size: 29px !important; }
+  .attribute-row { grid-template-columns: 34px 1fr 34px 82px !important; gap: 6px !important; }
+  .attribute-row strong { font-size: 14px !important; }
+  .attribute-row b { font-size: 25px !important; }
+  .attribute-row button { width: 37px !important; }
+}
+
+@media (orientation: landscape) {
+  .app {
+    max-width: 1180px !important;
+    width: 100% !important;
+  }
+  #trackerPage .tracker-card {
+    display: grid !important;
+    grid-template-columns: 310px minmax(360px, 1fr) 310px !important;
+    grid-template-areas:
+      "champ attrs info"
+      "stats attrs sig" !important;
+    gap: 10px !important;
+  }
+  .champion-header { grid-area: champ !important; }
+  .champion-info { grid-area: info !important; margin: 0 !important; }
+  .stats-grid.three { grid-area: stats !important; grid-template-columns: 1fr !important; }
+  .signature-card { grid-area: sig !important; margin: 0 !important; }
+  .attributes-card { grid-area: attrs !important; }
+}
+
+/* Restored feature pages */
+.feature-page {
+  display: none;
+  margin: 12px auto;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(12,9,24,.92);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,.28);
+}
+.feature-page h2 { text-align:center; color: var(--gold); margin: 4px 0 6px; }
+.feature-subtitle { text-align:center; color: var(--muted); font-size: 13px; margin:0 0 12px; }
+.feature-panel, .feature-card, .sim-card {
+  border-radius: 18px;
+  padding: 12px;
+  background: radial-gradient(circle at top right, rgba(139,92,246,.16), transparent 42%), rgba(27,20,49,.95);
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: inset 0 0 24px rgba(255,255,255,.03);
+}
+.feature-controls { display:grid; grid-template-columns: 1fr 160px; gap:8px; margin-bottom:10px; }
+.feature-controls.three { grid-template-columns: 1fr 1fr 1fr; }
+.feature-controls input, .feature-controls select, .feature-controls button, .feature-card button, .builder-row button, .deck-actions button, .dice-buttons button {
+  min-height: 40px; border-radius:12px; border:1px solid rgba(247,201,72,.28); background:rgba(45,34,73,.95); color:var(--gold); font-weight:900; padding:0 10px;
+}
+.feature-grid { display:grid; gap:10px; grid-template-columns: 1fr; }
+.feature-card h3 { margin:4px 0; color:var(--gold); }
+.feature-card small { color:var(--muted); font-weight:800; }
+.feature-card p { color:var(--text); font-size:13px; line-height:1.35; }
+.card-topline { display:flex; justify-content:space-between; color:var(--gold); font-size:12px; font-weight:900; }
+.dice-big { text-align:center; }
+.dice-big div { color:var(--gold); font-size:30px; font-weight:900; }
+.dice-big small { color:var(--muted); }
+.dice-buttons { display:grid; grid-template-columns: repeat(3,1fr); gap:8px; margin:10px 0; }
+.builder-split { display:grid; grid-template-columns:1fr; gap:12px; }
+.builder-list { display:grid; gap:8px; max-height:420px; overflow:auto; }
+.builder-row { display:grid; grid-template-columns:1fr 44px; align-items:center; gap:8px; padding:10px; border-radius:14px; background:rgba(23,17,42,.8); border:1px solid rgba(255,255,255,.06); }
+.builder-row b { color: var(--text); }
+.builder-row small { display:block; color:var(--muted); margin-top:3px; }
+.deck-meter, .ai-stats { display:flex; justify-content:space-between; gap:8px; color:var(--muted); }
+.deck-meter b, .ai-stats b { color:var(--gold); }
+.deck-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+.sim-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-top:12px; }
+.sim-card { text-align:center; }
+.sim-card b { display:block; color:var(--gold); font-size:26px; }
+.sim-card span { color:var(--muted); font-size:12px; font-weight:900; }
+.feature-log { display:grid; gap:8px; margin-top:10px; color:var(--muted); }
+.feature-log div { padding:8px; border-radius:12px; background:rgba(23,17,42,.8); }
+.menu-dropdown button { width: 175px; }
+@media (min-width: 760px), (orientation: landscape) {
+  .feature-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .builder-split { grid-template-columns:1fr 1fr; }
+  .dice-buttons { grid-template-columns: repeat(6,1fr); }
+}
+@media (max-width: 520px) {
+  .feature-controls, .feature-controls.three, .sim-grid { grid-template-columns:1fr; }
+}
+
+
+/* Animated D20 Roll Screen */
+.roll-animation-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 998 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(circle at center, rgba(139,92,246,.25), transparent 42%),
+    rgba(3, 2, 9, .72) !important;
+  backdrop-filter: blur(7px) !important;
+  pointer-events: none !important;
+}
+
+.roll-animation-overlay.open {
+  display: flex !important;
+}
+
+.animated-d20 {
+  width: 92px !important;
+  height: 92px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #12091f !important;
+  font-size: 34px !important;
+  font-weight: 1000 !important;
+  background:
+    radial-gradient(circle at 35% 28%, #fff6c8, #f7c948 38%, #b47619 78%) !important;
+  clip-path: polygon(50% 0%, 88% 18%, 100% 55%, 72% 100%, 28% 100%, 0% 55%, 12% 18%) !important;
+  border: 3px solid rgba(255,255,255,.72) !important;
+  box-shadow:
+    0 0 26px rgba(247,201,72,.75),
+    0 20px 48px rgba(0,0,0,.55) !important;
+  transform: translateX(-58vw) rotate(-720deg) scale(.84) !important;
+}
+
+.animated-d20.rolling {
+  animation: d20AcrossScreen 1.05s cubic-bezier(.18,.8,.25,1) forwards !important;
+}
+
+.animated-d20.landed {
+  transform: translateX(0) rotate(0deg) scale(1.15) !important;
+  animation: d20LandPulse .52s ease-in-out forwards !important;
+}
+
+.roll-animation-label {
+  position: absolute !important;
+  bottom: 18% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  color: var(--gold) !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: .22em !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 0 18px rgba(247,201,72,.55) !important;
+}
+
+@keyframes d20AcrossScreen {
+  0% { transform: translateX(-58vw) translateY(18px) rotate(-720deg) scale(.84); }
+  38% { transform: translateX(-18vw) translateY(-36px) rotate(-280deg) scale(1.02); }
+  72% { transform: translateX(18vw) translateY(18px) rotate(145deg) scale(1); }
+  100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1.15); }
+}
+
+@keyframes d20LandPulse {
+  0% { filter: brightness(1); transform: translateX(0) rotate(0deg) scale(1.15); }
+  50% { filter: brightness(1.35); transform: translateX(0) rotate(0deg) scale(1.28); }
+  100% { filter: brightness(1); transform: translateX(0) rotate(0deg) scale(1.15); }
+}
+
+@media (max-width: 390px) {
+  .animated-d20 {
+    width: 78px !important;
+    height: 78px !important;
+    font-size: 29px !important;
+  }
+
+  .roll-animation-label {
+    font-size: 12px !important;
+  }
+}
+
+/* PWA / Home Screen menu tap fix */
+.menu-wrapper {
+  overflow: visible !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  isolation: isolate !important;
+}
+
+.menu-btn,
+.menu-dropdown,
+.menu-dropdown button {
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.menu-dropdown {
+  position: fixed !important;
+  top: max(58px, env(safe-area-inset-top, 0px) + 58px) !important;
+  left: max(10px, env(safe-area-inset-left, 0px) + 10px) !important;
+  z-index: 999999 !important;
+  display: none;
+  max-height: calc(100dvh - 78px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.menu-dropdown.menu-open {
+  display: block !important;
+}
+
+.menu-dropdown button {
+  min-height: 44px !important;
+  font-size: 14px !important;
+}
+
+@supports not (height: 100dvh) {
+  .menu-dropdown {
+    max-height: calc(100vh - 78px) !important;
+  }
+}
+
+
+/* Native App Feel Upgrade — PWA polish */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.app {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  font-size: 16px !important;
+}
+
+button,
+select,
+.attribute-row,
+.signature-card,
+.database-card,
+.builder-row,
+.menu-btn,
+.menu-dropdown button,
+.card-action,
+.top-btn,
+.reset-panel {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+button:active,
+select:active,
+.attribute-row:active,
+.signature-card:active,
+.database-card:active,
+.builder-row:active,
+.menu-dropdown button:active,
+.reset-panel:active,
+.is-pressing {
+  transform: scale(.965) !important;
+  filter: brightness(1.12) saturate(1.08) !important;
+}
+
+button:focus-visible,
+select:focus-visible,
+.attribute-row:focus-visible,
+.signature-card:focus-visible,
+.menu-dropdown button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.menu-wrapper {
+  padding-top: max(6px, env(safe-area-inset-top, 0px)) !important;
+}
+
+.menu-dropdown {
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.roll-popup,
+.roll-overlay,
+#rollPopup,
+#rollOverlay,
+.d20-roll-overlay {
+  overscroll-behavior: none;
+}
+
+@supports not (height: 100dvh) {
+  .app {
+    height: 100vh;
+    max-height: 100vh;
+  }
+}
+
+/* =========================================================
+   Animated D20 v2 + Settings + Themes + Splash + Patch Notes
+   ========================================================= */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(139, 92, 246, .42), transparent 30%),
+    radial-gradient(circle at 50% 70%, rgba(247, 201, 72, .12), transparent 32%),
+    linear-gradient(180deg, #090612, #160d28 52%, #05030a);
+  color: var(--text);
+  transition: opacity .42s ease, transform .42s ease;
+}
+
+.splash-screen.splash-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.splash-orb {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: radial-gradient(circle at top, rgba(247,201,72,.22), rgba(73,42,122,.75));
+  border: 1px solid rgba(247,201,72,.4);
+  box-shadow: 0 0 40px rgba(139,92,246,.38);
+  font-size: 48px;
+  animation: splashPulse 1.6s ease-in-out infinite;
+}
+
+.splash-screen h1,
+.splash-screen h2,
+.splash-screen p {
+  margin: 0;
+  text-align: center;
+}
+
+.splash-screen h1 {
+  font-size: 34px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.splash-screen h2 {
+  color: var(--gold);
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+}
+
+.splash-screen p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.splash-loader {
+  width: 150px;
+  height: 8px;
+  margin-top: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.splash-loader span {
+  display: block;
+  height: 100%;
+  width: 45%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  animation: splashLoad 1.05s ease-in-out infinite;
+}
+
+@keyframes splashPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.04); }
+}
+
+@keyframes splashLoad {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
+}
+
+/* D20 v2 */
+.roll-animation-overlay.open {
+  backdrop-filter: blur(10px);
+}
+
+.animated-d20.rolling-v2 {
+  animation: d20FlyV2 1.1s cubic-bezier(.2,.85,.2,1) both, d20SpinV2 .22s linear infinite;
+  box-shadow: 0 0 24px rgba(247,201,72,.42), 0 0 70px rgba(139,92,246,.32);
+}
+
+.animated-d20.impact-v2 {
+  animation: d20ImpactV2 .38s cubic-bezier(.18,.9,.2,1.4) both;
+}
+
+.roll-animation-overlay.roll-critical::before {
+  content: "NAT 20";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(247,201,72,.11);
+  font-size: clamp(64px, 24vw, 180px);
+  font-weight: 1000;
+  letter-spacing: .08em;
+  text-shadow: 0 0 40px rgba(247,201,72,.25);
+}
+
+@keyframes d20FlyV2 {
+  0% { transform: translateX(-56vw) translateY(18vh) rotate(-240deg) scale(.55); opacity: .15; }
+  32% { transform: translateX(-14vw) translateY(-10vh) rotate(260deg) scale(1.08); opacity: 1; }
+  68% { transform: translateX(18vw) translateY(8vh) rotate(760deg) scale(.92); }
+  100% { transform: translateX(0) translateY(0) rotate(1080deg) scale(1.18); opacity: 1; }
+}
+
+@keyframes d20SpinV2 {
+  from { filter: hue-rotate(0deg) brightness(1); }
+  to { filter: hue-rotate(35deg) brightness(1.25); }
+}
+
+@keyframes d20ImpactV2 {
+  0% { transform: scale(1.35); }
+  55% { transform: scale(.94); }
+  100% { transform: scale(1); }
+}
+
+body.nat20-shake .app {
+  animation: nat20Shake .58s ease both;
+}
+
+@keyframes nat20Shake {
+  0%,100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+/* Settings + Patch Notes */
+.settings-panel p,
+.patch-card li,
+.patch-card p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.setting-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 14px;
+  background: rgba(23,17,42,.86);
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--text);
+  font-weight: 900;
+}
+
+.setting-toggle input {
+  width: 46px;
+  height: 26px;
+  accent-color: var(--gold);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.theme-grid button {
+  min-height: 44px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(109,40,217,.92), rgba(155,92,255,.92));
+  color: white;
+  font-weight: 900;
+}
+
+.settings-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.patch-card {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(139, 92, 246, .16), transparent 42%),
+    rgba(27, 20, 49, .95);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.patch-card strong {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.patch-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.patch-card li {
+  margin: 6px 0;
+}
+
+/* Theme system */
+body.theme-arcane {
+  --purple: #8b5cf6;
+  --gold: #f7c948;
+  --text: #fbf8ff;
+  --muted: #b8accd;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(96, 42, 150, .75), transparent 38%),
+    radial-gradient(circle at 15% 25%, rgba(125, 64, 200, .22), transparent 26%),
+    linear-gradient(180deg, #0a0615 0%, #12091f 42%, #090612 100%);
+}
+
+body.theme-berserker {
+  --purple: #ef4444;
+  --gold: #ffce5c;
+  --text: #fff7f4;
+  --muted: #d7aaa4;
+  --pink: #ff3b5c;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(180, 22, 42, .7), transparent 38%),
+    radial-gradient(circle at 15% 25%, rgba(255, 130, 36, .18), transparent 26%),
+    linear-gradient(180deg, #120304 0%, #23080b 48%, #090203 100%);
+}
+
+body.theme-royal {
+  --purple: #7c5cff;
+  --gold: #facc15;
+  --text: #fffbea;
+  --muted: #d0c08a;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(180, 140, 24, .46), transparent 38%),
+    radial-gradient(circle at 15% 25%, rgba(124, 92, 255, .18), transparent 26%),
+    linear-gradient(180deg, #111006 0%, #211b08 48%, #070602 100%);
+}
+
+body.theme-light {
+  --purple: #6d28d9;
+  --gold: #b7791f;
+  --text: #211433;
+  --muted: #665478;
+  --pink: #b91c4a;
+  --green: #047857;
+  background: linear-gradient(180deg, #f8f4ff 0%, #eee7ff 48%, #fffaf0 100%);
+}
+
+body.theme-light .tracker-card,
+body.theme-light .champion-info,
+body.theme-light .signature-card,
+body.theme-light .attributes-card,
+body.theme-light .stat-box,
+body.theme-light .library-page,
+body.theme-light .tool-panel,
+body.theme-light .patch-card,
+body.theme-light .menu-wrapper {
+  background: rgba(255,255,255,.86) !important;
+  border-color: rgba(109,40,217,.18) !important;
+  color: var(--text);
+}
+
+@media (orientation: portrait) and (max-width: 420px) {
+  .theme-grid { grid-template-columns: 1fr; }
+  .splash-screen h1 { font-size: 28px; }
+  .splash-orb { width: 78px; height: 78px; font-size: 40px; }
+}
+
+/* =========================================================
+   HOTFIX: Restore locked screenshot tracker layout after PWA polish
+   Source of truth: screenshot UI tracker. Polish features must not
+   change tracker scale, spacing, or top safe-area layout.
+   ========================================================= */
+html,
+body {
+  margin: 0 !important;
+  width: 100% !important;
+  min-height: 100% !important;
+  overscroll-behavior: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  touch-action: manipulation !important;
+}
+
+body {
+  padding: 0 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(96, 42, 150, .72), transparent 38%),
+    radial-gradient(circle at 15% 25%, rgba(125, 64, 200, .22), transparent 26%),
+    linear-gradient(180deg, #0a0615 0%, #12091f 42%, #090612 100%) !important;
+}
+
+.app {
+  width: min(100%, 440px) !important;
+  max-width: 440px !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Only the menu gets top safe-area padding; avoid double spacing. */
+.menu-wrapper {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: calc(100% + 20px) !important;
+  margin-left: -10px !important;
+  min-height: auto !important;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  background: rgba(7, 5, 16, .97) !important;
+  border-bottom: 1px solid rgba(139, 92, 246, .28) !important;
+  border-radius: 0 0 18px 18px !important;
+  z-index: 1000 !important;
+}
+
+.menu-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(247, 201, 72, .45) !important;
+  background: rgba(45, 34, 73, .96) !important;
+  color: var(--gold) !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+}
+
+.menu-dropdown {
+  position: fixed !important;
+  top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+  left: 10px !important;
+  max-height: calc(100dvh - 76px - env(safe-area-inset-top, 0px)) !important;
+}
+
+/* Tracker header title area is not part of the locked screenshot layout. */
+#trackerPage .hero {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+
+#trackerPage {
+  padding-top: 10px !important;
+}
+
+#trackerPage .tracker-card {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 auto 0 !important;
+  padding: 14px 10px !important;
+  border-radius: 24px !important;
+  background: rgba(8, 5, 17, .94) !important;
+  border: 1px solid rgba(139, 92, 246, .32) !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,.32) !important;
+}
+
+#trackerPage .champion-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 0 8px 10px !important;
+}
+
+#trackerPage .champion-header label {
+  display: block !important;
+  margin: 0 0 8px !important;
+  font-size: 25px !important;
+  line-height: 1.05 !important;
+  color: #fff !important;
+  font-weight: 1000 !important;
+  letter-spacing: -.02em !important;
+}
+
+#trackerPage .champion-header select {
+  width: 210px !important;
+  max-width: calc(100vw - 130px) !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(247, 201, 72, .42) !important;
+  background: rgba(45, 34, 73, .95) !important;
+  color: var(--gold) !important;
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  padding: 0 10px !important;
+}
+
+#trackerPage .profile-icon {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  border-radius: 13px !important;
+  background: rgba(80, 45, 126, .9) !important;
+  color: #ddd3ff !important;
+  font-size: 24px !important;
+  margin-top: 10px !important;
+}
+
+#trackerPage .champion-info,
+#trackerPage .signature-card,
+#trackerPage .attributes-card,
+#trackerPage .stat-box {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(111, 56, 174, .35), transparent 48%),
+    linear-gradient(145deg, rgba(39, 27, 70, .98), rgba(20, 13, 38, .98)) !important;
+  border: 1px solid rgba(139, 92, 246, .26) !important;
+  box-shadow: inset 0 0 24px rgba(255,255,255,.035), 0 10px 28px rgba(0,0,0,.22) !important;
+}
+
+#trackerPage .champion-info {
+  padding: 12px 14px !important;
+  margin: 0 0 12px !important;
+  border-radius: 18px !important;
+}
+
+#trackerPage .champion-info strong {
+  margin: 0 0 6px !important;
+  color: var(--gold) !important;
+  font-size: 20px !important;
+  line-height: 1.08 !important;
+  font-weight: 1000 !important;
+}
+
+#trackerPage .champion-info p {
+  margin: 0 0 8px !important;
+  color: #d9cdec !important;
+  font-size: 13px !important;
+  line-height: 1.28 !important;
+}
+
+#trackerPage .champion-info small {
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 1000 !important;
+}
+
+#trackerPage .stats-grid.three {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 0 12px !important;
+}
+
+#trackerPage .stat-box {
+  min-height: 132px !important;
+  padding: 10px 7px !important;
+  border-radius: 17px !important;
+  text-align: center !important;
+}
+
+#trackerPage .stat-box h3 {
+  margin: 0 0 8px !important;
+  min-height: 18px !important;
+  color: #d7cce9 !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  font-weight: 1000 !important;
+}
+
+#trackerPage .stat-control.small {
+  display: grid !important;
+  grid-template-columns: 36px 1fr 36px !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+#trackerPage .stat-control strong {
+  color: #fff !important;
+  font-size: 35px !important;
+  line-height: 1 !important;
+  font-weight: 1000 !important;
+  text-align: center !important;
+}
+
+#trackerPage .stat-control button,
+#trackerPage .attribute-row button {
+  min-height: 36px !important;
+  height: 36px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,.09) !important;
+  background: linear-gradient(145deg, #3a1d68, #742fbd) !important;
+  color: #fff !important;
+  font-size: 25px !important;
+  font-weight: 1000 !important;
+  box-shadow: inset 0 0 12px rgba(255,255,255,.08) !important;
+}
+
+#trackerPage .quick-controls.two {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 6px !important;
+  margin-top: 8px !important;
+}
+
+#trackerPage .quick-controls button {
+  min-height: 34px !important;
+  border-radius: 10px !important;
+  background: rgba(8, 6, 20, .72) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  font-size: 15px !important;
+  font-weight: 1000 !important;
+}
+
+#trackerPage .refresh-ap-btn {
+  width: 100% !important;
+  min-height: 35px !important;
+  margin-top: 8px !important;
+  padding: 0 4px !important;
+  border-radius: 13px !important;
+  border: 1px solid rgba(247, 201, 72, .48) !important;
+  background: rgba(12, 9, 24, .84) !important;
+  color: var(--gold) !important;
+  font-size: 12px !important;
+  letter-spacing: .08em !important;
+  font-weight: 1000 !important;
+  text-transform: uppercase !important;
+}
+
+#trackerPage .signature-card {
+  display: block !important;
+  margin: 0 0 12px !important;
+  padding: 12px 14px !important;
+  min-height: 86px !important;
+  border-radius: 18px !important;
+  cursor: pointer !important;
+}
+
+#trackerPage .signature-label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  color: var(--gold) !important;
+  font-size: 20px !important;
+  line-height: 1.05 !important;
+  font-weight: 1000 !important;
+}
+
+#trackerPage .signature-card strong {
+  display: block !important;
+  margin: 0 0 8px !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  font-weight: 1000 !important;
+}
+
+#trackerPage .signature-card small {
+  display: block !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  font-weight: 1000 !important;
+}
+
+#trackerPage .tracker-hidden-roll,
+#trackerPage .history-card,
+#trackerPage .reset-panel {
+  display: none !important;
+}
+
+#trackerPage .attributes-card {
+  margin: 0 !important;
+  padding: 12px 10px !important;
+  border-radius: 18px !important;
+}
+
+#trackerPage .attributes-title {
+  margin: 0 0 10px !important;
+  text-align: center !important;
+  color: #d7cce9 !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  letter-spacing: .22em !important;
+  font-weight: 1000 !important;
+  text-transform: uppercase !important;
+}
+
+#trackerPage .attribute-row {
+  display: grid !important;
+  grid-template-columns: 40px 1fr 40px 92px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 54px !important;
+  margin: 6px 0 !important;
+  padding: 7px 9px !important;
+  border-radius: 15px !important;
+  background: rgba(12, 8, 28, .72) !important;
+  border: 1px solid rgba(255,255,255,.055) !important;
+}
+
+#trackerPage .attr-icon {
+  width: 34px !important;
+  font-size: 25px !important;
+  text-align: center !important;
+}
+
+#trackerPage .attribute-row strong {
+  color: #fff !important;
+  font-size: 16px !important;
+  letter-spacing: .08em !important;
+  font-weight: 1000 !important;
+  text-transform: uppercase !important;
+}
+
+#trackerPage .attribute-row b {
+  color: #fff !important;
+  font-size: 29px !important;
+  line-height: 1 !important;
+  font-weight: 1000 !important;
+  text-align: center !important;
+}
+
+#trackerPage .attribute-row div {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+
+#trackerPage .attribute-row button {
+  width: 42px !important;
+  min-width: 42px !important;
+}
+
+@media (orientation: portrait) and (max-width: 390px) {
+  .app { padding-left: 8px !important; padding-right: 8px !important; }
+  .menu-wrapper { width: calc(100% + 16px) !important; margin-left: -8px !important; }
+  #trackerPage .tracker-card { padding: 12px 8px !important; }
+  #trackerPage .champion-header label { font-size: 23px !important; }
+  #trackerPage .champion-info strong,
+  #trackerPage .signature-label { font-size: 18px !important; }
+  #trackerPage .champion-info p { font-size: 12px !important; }
+  #trackerPage .stats-grid.three { gap: 6px !important; }
+  #trackerPage .stat-box { min-height: 128px !important; padding: 9px 5px !important; }
+  #trackerPage .stat-control.small { grid-template-columns: 32px 1fr 32px !important; gap: 5px !important; }
+  #trackerPage .stat-control strong { font-size: 31px !important; }
+  #trackerPage .stat-control button { min-height: 34px !important; height: 34px !important; font-size: 22px !important; }
+  #trackerPage .quick-controls button { min-height: 32px !important; font-size: 13px !important; }
+  #trackerPage .refresh-ap-btn { min-height: 33px !important; font-size: 11px !important; }
+  #trackerPage .attribute-row { grid-template-columns: 36px 1fr 34px 86px !important; min-height: 51px !important; gap: 6px !important; }
+  #trackerPage .attribute-row strong { font-size: 14px !important; }
+  #trackerPage .attribute-row b { font-size: 26px !important; }
+  #trackerPage .attribute-row button { width: 38px !important; min-width: 38px !important; height: 34px !important; }
+}
+
+/* Keep other feature pages full width only when they are open, not the tracker. */
+@media (orientation: landscape) {
+  .app { width: 100% !important; max-width: 1180px !important; padding-left: 10px !important; padding-right: 10px !important; }
+  #trackerPage .tracker-card {
+    display: grid !important;
+    grid-template-columns: 300px minmax(340px, 1fr) 300px !important;
+    grid-template-areas:
+      "champ attrs passive"
+      "stats attrs signature" !important;
+    gap: 10px !important;
+    align-items: start !important;
+  }
+  #trackerPage .champion-header { grid-area: champ !important; }
+  #trackerPage .champion-info { grid-area: passive !important; margin: 0 !important; }
+  #trackerPage .stats-grid.three { grid-area: stats !important; grid-template-columns: 1fr !important; margin: 0 !important; }
+  #trackerPage .signature-card { grid-area: signature !important; margin: 0 !important; }
+  #trackerPage .attributes-card { grid-area: attrs !important; }
+}
+
+
+/* Deck Builder integrated Opening Hand Tester */
+.deck-hand-tester {
+  margin-top: 12px !important;
+}
+
+.deck-hand-tester .feature-subtitle {
+  margin: 0 0 10px !important;
+}
+
+.opening-hand-grid {
+  margin-top: 12px !important;
+}
+
+@media (orientation: portrait) {
+  .deck-hand-tester .deck-actions {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* =========================================================
+   iOS PWA white-bar fix
+   Keeps the locked tracker layout while coloring every
+   safe-area/status-bar/overscroll surface dark.
+   ========================================================= */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #090612 !important;
+  overscroll-behavior: none;
+}
+
+html {
+  background:
+    radial-gradient(circle at 50% -8%, rgba(96, 42, 150, .75), transparent 38%),
+    radial-gradient(circle at 15% 25%, rgba(125, 64, 200, .22), transparent 26%),
+    linear-gradient(180deg, #0a0615 0%, #12091f 42%, #090612 100%) !important;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(96, 42, 150, .75), transparent 38%),
+    radial-gradient(circle at 15% 25%, rgba(125, 64, 200, .22), transparent 26%),
+    linear-gradient(180deg, #0a0615 0%, #12091f 42%, #090612 100%) !important;
+}
+
+/* Paint behind iPhone Dynamic Island/status bar without adding layout height. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(env(safe-area-inset-top), 0px);
+  background: #090612;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+/* Keep menu visible but do not create the large blank top area. */
+.menu-wrapper {
+  padding-top: max(6px, env(safe-area-inset-top)) !important;
+  background: rgba(9, 7, 20, .98) !important;
+}
+
+/* Make app pages fill the standalone viewport so the bottom safe area never shows white. */
+.app,
+#trackerPage,
+#rulesPage,
+#cardDatabasePage,
+#championLibraryPage,
+#deckBuilderPage,
+#campaignPage,
+#settingsPage,
+#patchNotesPage {
+  background-color: transparent !important;
+}
+
+@supports (-webkit-touch-callout: none) {
+  body {
+    min-height: -webkit-fill-available;
+  }
+}
+
+
+/* Startup route lock: only Tracker is visible on initial PWA load.
+   Inline styles from showOnly() will still display selected pages after menu taps. */
+#rulesPage,
+#cardDatabasePage,
+#championLibraryPage,
+#diceTrayPage,
+#deckBuilderPage,
+#balanceSimulatorPage,
+#soloAIPage,
+#campaignPage,
+#settingsPage,
+#patchNotesPage {
+  display: none;
+}
+
+#trackerPage {
+  display: block;
+}
+
+
+  /* Critical locked tracker rescue overrides */
+  html, body {
+    margin: 0 !important;
+    min-height: 100% !important;
+    background: radial-gradient(circle at 50% -8%, rgba(96,42,150,.75), transparent 38%), linear-gradient(180deg,#0a0615 0%,#12091f 42%,#090612 100%) !important;
+    color: var(--text) !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+  body { overscroll-behavior: none; }
+  body:not(.light-theme) { background-color: #090612 !important; }
+  #trackerPage { display: block; }
+  #rulesPage, #cardDatabasePage, #championLibraryPage, #deckBuilderPage, #campaignPage, #settingsPage, #patchNotesPage { display: none; }
+  .hero { display: none !important; }
+  .tracker-card { margin-top: 10px !important; }
+  @supports (padding: max(0px)) {
+    body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  }
+  </style>
+  <!-- INLINE-LOCKED-TRACKER-CSS-END -->
+
+</head>
+<body>
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-orb">⚔</div>
+    <h1>Champions</h1>
+    <h2>Unbound</h2>
+    <p>Choose Your Champion</p>
+    <div class="splash-loader"><span></span></div>
+  </div>
+  <main class="app">
+    <div class="menu-wrapper">
+      <button type="button" class="menu-btn" onclick="toggleMenu(event)" aria-label="Open menu">☰</button>
+      <div id="menuDropdown" class="menu-dropdown">
+        <button type="button" onclick="showTracker()">Tracker</button>
+        <button type="button" onclick="showRules()">Rules</button>
+        <button type="button" onclick="showCardDatabase()">Card Database</button>
+        <button type="button" onclick="showChampionLibrary()">Champion Library</button>
+        <button type="button" onclick="showDeckBuilder()">Deck Builder</button>
+        <button type="button" onclick="showCampaign()">Campaign</button>
+        <button type="button" onclick="showSettings()">Settings</button>
+        <button type="button" onclick="showPatchNotes()">Patch Notes</button>
+      </div>
+    </div>
+
+    <div id="trackerPage">
+      <section class="hero">
+        <div class="star-line"><span></span><b>✦</b><span></span></div>
+        <h1>Champions: Unbound</h1>
+        <h2>Companion App</h2>
+      </section>
+
+      <section class="tracker-card">
+        <div class="champion-header">
+          <div>
+            <label for="championSelect">Your Champion</label>
+            <select id="championSelect" onchange="loadChampionProfile()">
+              <option value="selene">Selene</option>
+              <option value="mark">Mark</option>
+              <option value="custom">Custom Champion</option>
+            </select>
+          </div>
+          <div class="profile-icon" id="championIcon">☾</div>
+        </div>
+
+        <section class="champion-info">
+          <strong id="championPassiveTitle">Passive — Calculated Future</strong>
+          <p id="championPassiveText">Once per turn, after a D20 roll, you may increase or decrease the result by 1.</p>
+          <small id="championBasic">Basic Attack: 1 AP → 1 Damage</small>
+        </section>
+
+        <div class="stats-grid three">
+          <section class="stat-box health-box">
+            <h3>Health ♥</h3>
+            <div class="stat-control small">
+              <button onclick="changeHealth(-1)">−</button>
+              <strong id="health">15</strong>
+              <button onclick="changeHealth(1)">+</button>
+            </div>
+            <div class="quick-controls two">
+              <button onclick="changeHealth(-5)">-5</button>
+              <button onclick="changeHealth(5)">+5</button>
+            </div>
+          </section>
+
+          <section class="stat-box armor-box">
+            <h3>Armor 🛡</h3>
+            <div class="stat-control small">
+              <button onclick="changeArmor(-1)">−</button>
+              <strong id="armor">2</strong>
+              <button onclick="changeArmor(1)">+</button>
+            </div>
+            <div class="quick-controls two">
+              <button onclick="changeArmor(-2)">-2</button>
+              <button onclick="changeArmor(2)">+2</button>
+            </div>
+          </section>
+
+          <section class="stat-box ap-box">
+            <h3>AP ϟ</h3>
+            <div class="stat-control small">
+              <button onclick="changeAP(-1)">−</button>
+              <strong id="ap">3</strong>
+              <button onclick="changeAP(1)">+</button>
+            </div>
+            <div class="quick-controls two">
+              <button onclick="changeAP(-1)">-1</button>
+              <button onclick="changeAP(1)">+1</button>
+            </div>
+            <button class="refresh-ap-btn" onclick="refreshAP()">Refresh AP</button>
+          </section>
+        </div>
+
+        <section class="signature-card signature-tap" onclick="rollSignature()" role="button" tabindex="0" aria-label="Roll Signature Ability" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rollSignature();}">
+          <span class="signature-label">Signature Ability</span>
+          <strong id="signatureName">Command Reality</strong>
+          <small id="signatureText">2 AP • Focus 17</small>
+        </section>
+
+        <section class="roll-card tracker-hidden-roll" aria-hidden="true">
+          <div id="rollResult">Tap an attribute to roll</div>
+          <small id="rollFormula">d20 + attribute = total</small>
+        </section>
+
+        <section class="attributes-card">
+          <h3 class="attributes-title">▥ Attributes</h3>
+
+          <div class="attribute-row" onclick="rollAttribute('might')">
+            <span class="attr-icon might">✊</span><strong>Might</strong><b id="might">1</b>
+            <div onclick="event.stopPropagation()"><button onclick="changeAttribute('might', -1)">−</button><button onclick="changeAttribute('might', 1)">+</button></div>
+          </div>
+
+          <div class="attribute-row" onclick="rollAttribute('speed')">
+            <span class="attr-icon speed">➤</span><strong>Speed</strong><b id="speed">4</b>
+            <div onclick="event.stopPropagation()"><button onclick="changeAttribute('speed', -1)">−</button><button onclick="changeAttribute('speed', 1)">+</button></div>
+          </div>
+
+          <div class="attribute-row" onclick="rollAttribute('resolve')">
+            <span class="attr-icon resolve">⬟</span><strong>Resolve</strong><b id="resolve">2</b>
+            <div onclick="event.stopPropagation()"><button onclick="changeAttribute('resolve', -1)">−</button><button onclick="changeAttribute('resolve', 1)">+</button></div>
+          </div>
+
+          <div class="attribute-row" onclick="rollAttribute('focus')">
+            <span class="attr-icon focus">◉</span><strong>Focus</strong><b id="focus">5</b>
+            <div onclick="event.stopPropagation()"><button onclick="changeAttribute('focus', -1)">−</button><button onclick="changeAttribute('focus', 1)">+</button></div>
+          </div>
+
+          <div class="attribute-row" onclick="rollAttribute('influence')">
+            <span class="attr-icon influence">♛</span><strong>Influence</strong><b id="influence">3</b>
+            <div onclick="event.stopPropagation()"><button onclick="changeAttribute('influence', -1)">−</button><button onclick="changeAttribute('influence', 1)">+</button></div>
+          </div>
+        </section>
+
+        <section class="history-card tracker-hidden-roll" aria-hidden="true">
+          <strong>Recent Rolls</strong>
+          <div id="rollHistory">No rolls yet.</div>
+        </section>
+      </section>
+    </div>
+
+    
+    <div id="rulesPage" class="rules-page">
+      <h2>📖 Champions: Unbound Rules</h2>
+
+      <div class="rule-section">
+        <h3>⚔️ Objective</h3>
+        <p>Reduce your opponent's Champion Health to 0 to win.</p>
+      </div>
+
+      <div class="rule-section">
+        <h3>🎴 Setup</h3>
+        <p>• Select your Champion.</p>
+        <p>• Set starting Health, Armor, AP, and Attributes.</p>
+        <p>• Players complete their setup phase before damage can be dealt.</p>
+      </div>
+
+      <div class="rule-section">
+        <h3>⚡ Turn Flow</h3>
+        <p>1. Refresh AP to your Champion's starting AP.</p>
+        <p>2. Play cards and use abilities.</p>
+        <p>3. Attack or use Signature Techniques.</p>
+        <p>4. Unused AP may be used for reactions.</p>
+      </div>
+
+      <div class="rule-section">
+        <h3>🎲 Attribute Rolls</h3>
+        <p>Roll a D20 + Attribute.</p>
+        <p>Success happens when the total meets the difficulty.</p>
+        <p>⭐ Natural 20 triggers bonus effects.</p>
+        <p>💀 Natural 1 triggers failure effects.</p>
+      </div>
+
+      <div class="rule-section">
+        <h3>🔥 Signature Techniques</h3>
+        <p>• Pay the AP cost.</p>
+        <p>• Roll the required Attribute check.</p>
+        <p>• Apply Success, Nat 20, or Nat 1 effects.</p>
+      </div>
+
+      <div class="rule-section">
+        <h3>🗡️ Basic Attacks</h3>
+        <p>• Basic Attacks cost AP.</p>
+        <p>• Champions may only Basic Attack once per turn unless an effect allows more.</p>
+      </div>
+
+      <div class="rule-section">
+        <h3>🛡️ Armor</h3>
+        <p>Damage removes Armor before Health unless stated otherwise.</p>
+      </div>
+
+      <div class="rule-section">
+        <h3>👥 Allies</h3>
+        <p>• Allies can block.</p>
+        <p>• Allies attack only if Champion abilities or effects allow them.</p>
+      </div>
+    </div>
+
+
+    <div id="cardDatabasePage" class="feature-page">
+      <h2>🗂 Card Database</h2>
+      <p class="feature-subtitle">75-card non-Champion Alpha Set.</p>
+      <div class="feature-controls">
+        <input id="cardSearch" type="search" placeholder="Search cards..." oninput="renderCardDatabase()" />
+        <select id="cardTypeFilter" onchange="renderCardDatabase()">
+          <option value="all">All Types</option><option>Signature Technique</option><option>Technique</option><option>Weapon</option><option>Armor</option><option>Relic</option><option>Ally</option><option>Reaction</option>
+        </select>
+      </div>
+      <div id="cardDatabaseList" class="feature-grid"></div>
+    </div>
+
+    <div id="championLibraryPage" class="feature-page">
+      <h2>👑 Champion Library</h2>
+      <p class="feature-subtitle">Review Champion stats and load them into the tracker.</p>
+      <div id="championLibraryList" class="feature-grid"></div>
+    </div>
+
+    <div id="diceTrayPage" class="feature-page">
+      <h2>🎲 Dice Tray</h2>
+      <section class="feature-panel dice-big"><div id="diceTrayResult">Ready</div><small id="diceTrayFormula">Choose a die or attribute check.</small></section>
+      <div class="dice-buttons"><button onclick="rollTrayDie(4)">D4</button><button onclick="rollTrayDie(6)">D6</button><button onclick="rollTrayDie(8)">D8</button><button onclick="rollTrayDie(10)">D10</button><button onclick="rollTrayDie(12)">D12</button><button onclick="rollTrayDie(20)">D20</button></div>
+      <section class="feature-panel">
+        <h3>Attribute Check</h3>
+        <div class="feature-controls three">
+          <select id="trayAttr"><option value="might">Might</option><option value="speed">Speed</option><option value="resolve">Resolve</option><option value="focus">Focus</option><option value="influence">Influence</option></select>
+          <input id="trayDifficulty" type="number" placeholder="Difficulty" />
+          <button onclick="rollTrayAttribute()">Roll</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="deckBuilderPage" class="feature-page">
+      <h2>🧱 Deck Builder</h2>
+      <p class="feature-subtitle">Build a 50-card playtest deck. Saves locally in your browser.</p>
+      <section class="feature-panel">
+        <div class="feature-controls three"><input id="deckName" placeholder="Deck name" oninput="saveDeck()" /><select id="deckChampion" onchange="saveDeck()"><option>Selene</option><option>Mark</option><option>Custom</option></select><button onclick="clearDeck()">Clear</button></div>
+        <div class="deck-meter"><b id="deckCount">0 / 50</b><span id="deckStatus">Add cards.</span></div>
+      </section>
+      <div class="builder-split"><section class="feature-panel"><h3>Add Cards</h3><div id="builderPool" class="builder-list"></div></section><section class="feature-panel"><h3>Current Deck</h3><div id="currentDeckList" class="builder-list"></div></section></div>
+
+      <section class="feature-panel deck-hand-tester">
+        <h3>🖐 Opening Hand Tester</h3>
+        <p class="feature-subtitle">Draws 5 cards from your current Deck Builder list. Use this here while building to test opening consistency.</p>
+        <div class="deck-actions">
+          <button type="button" onclick="drawOpeningHand()">Draw 5</button>
+          <button type="button" onclick="drawOpeningHand()">Mulligan</button>
+        </div>
+        <div id="openingHandResult" class="feature-grid opening-hand-grid">No hand drawn yet.</div>
+      </section>
+    </div>
+
+    <div id="balanceSimulatorPage" class="feature-page">
+      <h2>📊 Balance Simulator</h2>
+      <section class="feature-panel">
+        <div class="feature-controls"><select id="simCardSelect" onchange="loadSimCard()"></select><input id="simBonus" type="number" value="5" placeholder="Bonus" /><input id="simDifficulty" type="number" value="14" placeholder="Difficulty" /><input id="simRuns" type="number" value="1000" placeholder="Runs" /><button onclick="runBalanceSimulation()">Run</button></div>
+      </section>
+      <div id="simResults" class="sim-grid"><div class="feature-panel">Simulation results will appear here.</div></div>
+    </div>
+
+    <div id="soloAIPage" class="feature-page">
+      <h2>🤖 Solo Opponent AI</h2>
+      <section class="feature-panel"><div class="feature-controls three"><select id="aiOpponent"><option value="mark">Mark</option><option value="selene">Selene</option></select><select id="aiDifficulty"><option>Easy</option><option selected>Normal</option><option>Champion</option></select><button onclick="startSoloAI()">Start</button></div><div class="deck-actions"><button onclick="runSoloAITurn()">Run AI Turn</button><button onclick="resetSoloAI()">Reset AI</button></div></section>
+      <section class="feature-panel"><h3 id="aiTitle">AI Opponent</h3><div class="ai-stats"><span>HP <b id="aiHP">—</b></span><span>AP <b id="aiAP">—</b></span><span>Turn <b id="aiTurn">0</b></span></div><div id="aiLog" class="feature-log">No AI actions yet.</div></section>
+    </div>
+
+    <div id="campaignPage" class="campaign-page">
+      <h2>⚔ Campaign Mode</h2>
+      <p class="campaign-subtitle">AI-generated solo challenge: clear 3 waves, then survive the boss room.</p>
+
+      <section class="campaign-panel campaign-setup">
+        <div>
+          <label for="campaignChampion">Champion</label>
+          <select id="campaignChampion">
+            <option value="current">Use Current Tracker Champion</option>
+            <option value="selene">Selene</option>
+            <option value="mark">Mark</option>
+            <option value="custom">Custom Champion</option>
+          </select>
+        </div>
+        <button onclick="startCampaign()">Start Campaign</button>
+      </section>
+
+      <section class="campaign-status-grid">
+        <div class="campaign-stat">
+          <span>Progress</span>
+          <strong id="campaignProgress">Not Started</strong>
+        </div>
+        <div class="campaign-stat">
+          <span>Room</span>
+          <strong id="campaignRoom">—</strong>
+        </div>
+        <div class="campaign-stat">
+          <span>Player HP</span>
+          <strong id="campaignPlayerHP">—</strong>
+        </div>
+        <div class="campaign-stat boss-stat">
+          <span>Enemy HP</span>
+          <strong id="campaignEnemyHP">—</strong>
+        </div>
+      </section>
+
+      <section class="campaign-enemy-card">
+        <div class="campaign-enemy-icon" id="campaignEnemyIcon">?</div>
+        <div>
+          <h3 id="campaignEnemyName">No Enemy Generated</h3>
+          <p id="campaignEnemyTrait">Start a campaign to generate Wave 1.</p>
+          <small id="campaignEnemyStats">Balanced scaling keeps waves beatable and boss room challenging.</small>
+        </div>
+      </section>
+
+      <section class="campaign-actions">
+        <button onclick="campaignPlayerAttack()">Basic Attack</button>
+        <button onclick="campaignPlayerSignature()">Signature Ability</button>
+        <button onclick="campaignEnemyTurn()">Run Enemy Turn</button>
+        <button onclick="advanceCampaignRoom()">Next Room</button>
+      </section>
+
+      <section class="campaign-panel">
+        <strong>Campaign Log</strong>
+        <div id="campaignLog">No campaign actions yet.</div>
+      </section>
+    </div>
+
+
+    <div id="settingsPage" class="library-page app-page settings-page">
+      <h2>⚙ Settings</h2>
+      <p class="page-subtitle">Customize the feel of your Champions: Unbound app.</p>
+
+      <section class="tool-panel settings-panel">
+        <h3>Gameplay Polish</h3>
+        <label class="setting-toggle">
+          <span>Animated D20 v2</span>
+          <input id="settingDiceAnimation" type="checkbox" onchange="saveSettingsFromUI()" />
+        </label>
+        <label class="setting-toggle">
+          <span>Haptics</span>
+          <input id="settingHaptics" type="checkbox" onchange="saveSettingsFromUI()" />
+        </label>
+        <label class="setting-toggle">
+          <span>Sound Effects</span>
+          <input id="settingSounds" type="checkbox" onchange="saveSettingsFromUI(); playUISound('success');" />
+        </label>
+        <button class="wide-action" onclick="testPolishEffects()">Test Roll Effects</button>
+      </section>
+
+      <section class="tool-panel settings-panel">
+        <h3>Theme System</h3>
+        <div class="theme-grid">
+          <button onclick="setTheme('arcane')">🌌 Arcane Purple</button>
+          <button onclick="setTheme('berserker')">🔥 Berserker Red</button>
+          <button onclick="setTheme('royal')">👑 Royal Gold</button>
+          <button onclick="setTheme('light')">☀ Light Mode</button>
+          <button onclick="setTheme('champion')">🧙 Champion Theme</button>
+        </div>
+        <p class="settings-note">Champion Theme changes the UI based on the selected Champion.</p>
+      </section>
+
+      <section class="tool-panel settings-panel">
+        <h3>About</h3>
+        <p><b>Version:</b> Alpha Polish 1.1</p>
+        <p><b>Install:</b> PWA / Add to Home Screen ready</p>
+      </section>
+    </div>
+
+    <div id="patchNotesPage" class="library-page app-page patch-notes-page">
+      <h2>📝 Patch Notes</h2>
+      <section class="patch-card">
+        <strong>Alpha Polish 1.1</strong>
+        <ul>
+          <li>Added Animated D20 v2 with roll trail and final impact.</li>
+          <li>Added haptic feedback for rolls, success, Nat 20, and Nat 1.</li>
+          <li>Added sound effects using lightweight generated WebAudio tones.</li>
+          <li>Added Settings page with toggles.</li>
+          <li>Added Arcane, Berserker, Royal, Light, and Champion themes.</li>
+          <li>Added launch splash screen.</li>
+          <li>Added Patch Notes page.</li>
+        </ul>
+      </section>
+      <section class="patch-card">
+        <strong>Previous Core Updates</strong>
+        <ul>
+          <li>Tracker UI matched to screenshot format.</li>
+          <li>Tap-to-roll Signature Ability.</li>
+          <li>Popup roll results with base stat and bonus breakdown.</li>
+          <li>Animated D20 roll across the screen.</li>
+          <li>Campaign Mode, Solo AI, Deck Builder, Opening Hand Tester, and Card Database.</li>
+          <li>PWA support for Add to Home Screen.</li>
+        </ul>
+      </section>
+      <section class="patch-card">
+        <strong>Coming Soon</strong>
+        <ul>
+          <li>Equipment and Active Effects Engine.</li>
+          <li>Campaign reward draft system.</li>
+          <li>Boss phases.</li>
+          <li>AI personality upgrades.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div id="rollAnimationOverlay" class="roll-animation-overlay" aria-hidden="true">
+      <div id="animatedD20" class="animated-d20">20</div>
+      <div class="roll-animation-label">Rolling D20...</div>
+    </div>
+
+    <div id="resultPopup" class="result-popup" onclick="closeResultPopup()">
+      <div class="result-popup-card" onclick="event.stopPropagation()">
+        <button class="popup-close" onclick="closeResultPopup()">×</button>
+        <h3 id="popupTitle">Roll Result</h3>
+        <div id="popupBody"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js?v=locked-ui-20260620-2"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
